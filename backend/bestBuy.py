@@ -36,7 +36,7 @@ def solve_one_item(item_idx, price_np, limit_np, matC, buy_plan):
 
     matD[:, 0, 0] = 0
 
-    matX = np.zeros((Mmax, Kmax + 1, Jmax + 1), dtype=np.int16)
+    matX = np.zeros((Mmax, Kmax + 1, Jmax + 1), dtype=np.uint16)
 
     for m in range(1, Mmax):
         for k in range(Kmax_item + 1):
@@ -83,15 +83,15 @@ def solve_items(n_item, data_idx_start, data_idx_end, price_np_all, limit_np_all
     for _item_idxn in prange(n_item):
         data_idxn_start = data_idx_start[_item_idxn]
         data_idxn_end = data_idx_end[_item_idxn]
-        price_np = np.concatenate((np.array([0],dtype=np.int64), price_np_all[data_idxn_start:data_idxn_end + 1]))
-        limit_np = np.concatenate((np.array([0],dtype=np.int16), limit_np_all[data_idxn_start:data_idxn_end + 1]))
+        price_np = np.concatenate((np.array([0],dtype=np.uint64), price_np_all[data_idxn_start:data_idxn_end + 1]))
+        limit_np = np.concatenate((np.array([0],dtype=np.uint16), limit_np_all[data_idxn_start:data_idxn_end + 1]))
 
         solve_one_item(_item_idxn, price_np, limit_np, matC, buy_plan_all[data_idxn_start:data_idxn_end + 1, :, :])
 
-buy_plan_all = np.zeros((Mtotal, Kmax + 1, Jmax + 1), dtype=np.int16)
+buy_plan_all = np.zeros((Mtotal, Kmax + 1, Jmax + 1), dtype=np.uint16)
 
-price_np_all = data['price'].to_numpy().astype(np.int64)
-limit_np_all = data['limit'].to_numpy().astype(np.int16)
+price_np_all = data['price'].to_numpy().astype(np.uint64)
+limit_np_all = data['limit'].to_numpy().astype(np.uint16)
 
 is_start = data['item_no'] != data['item_no'].shift(1)
 data_idx_start = np.where(is_start)[0]
