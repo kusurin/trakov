@@ -2,7 +2,11 @@ import pandas as pd
 import numpy as np
 from numba import njit, prange
 
-data = pd.read_csv('./data/data.csv')
+import os
+
+root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+
+data = pd.read_csv(os.path.join(root, 'data', 'price.csv'))
 data['item_no'] = data['itemID'].astype('category').cat.codes
 
 Imax = len(data['itemID'].unique()) # Item
@@ -98,4 +102,4 @@ n_item = len(data['itemID'].unique())
 
 solve_items(n_item, data_idx_start, data_idx_end, price_np_all, limit_np_all, matC, buy_plan_all)
 
-np.savez_compressed('./data/bestBuy.npz', matC=matC, buy_plan_all=buy_plan_all)
+np.savez_compressed(os.path.join(root, 'data', 'bestBuy.npz'), matC=matC, buy_plan_all=buy_plan_all)
