@@ -15,7 +15,7 @@ Kmax = 20 # Step
 
 Mtotal = data.shape[0] + 1
 
-matC = np.full((Imax, Kmax, Jmax), np.inf, dtype=np.float16)
+matC = np.full((Imax, Kmax, Jmax), np.inf, dtype=np.float32)
 
 buy_plan = {}
 
@@ -27,7 +27,7 @@ def opti_obj(x, m, j, k, price_np, matD):
 def solve_one_item(item_idx, price_np, limit_np, matC, buy_plan):
     Mmax = len(price_np)
 
-    matD = np.full((Mmax, Kmax + 1, Jmax + 1), np.inf, dtype=np.float16)
+    matD = np.full((Mmax, Kmax + 1, Jmax + 1), np.inf, dtype=np.float32)
 
     Kmax_item = min(Kmax - 1, limit_np.sum())
     Jmax_item = min(Jmax, limit_np.sum())
